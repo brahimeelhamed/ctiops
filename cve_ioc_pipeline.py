@@ -4,12 +4,14 @@ Pipeline CVE ↔ IOC :
 2. Vérifie ces IOC dans MISP community
 3. Retourne la chaîne complète CVE → IOC → MISP context
 """
-import requests, urllib3, json, time
+import os, requests, urllib3, json, time
+from dotenv import load_dotenv
 urllib3.disable_warnings()
+load_dotenv()
 
 OTX_BASE  = "https://otx.alienvault.com/api/v1"
-MISP_URL  = "https://localhost"
-MISP_KEY  = "4CpRG1g4sQqecJy3l1f1tCHroczs7xj2pQFQCdrC"
+MISP_URL  = os.getenv("MISP_URL", "https://localhost")
+MISP_KEY  = os.getenv("MISP_KEY", "")
 MISP_HDR  = {"Authorization": MISP_KEY, "Accept": "application/json", "Content-Type": "application/json"}
 
 # ── 1. OTX : Chercher IOC liés à une CVE
