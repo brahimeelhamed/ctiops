@@ -12,7 +12,7 @@ from database import get_conn
 load_dotenv()
 
 MISP_URL  = os.getenv("MISP_URL", "https://localhost")
-MISP_KEY  = os.getenv("MISP_KEY", "ctiprojectapikey1234567890abcdef12345678")
+MISP_KEY  = os.getenv("MISP_KEY", "")
 MISP_CERT = os.getenv("MISP_VERIFYCERT", "False").lower() != "true"
 
 # TLP tag mapping

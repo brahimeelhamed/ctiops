@@ -72,12 +72,14 @@ def task_import_circl_feeds():
     """Importer les events CIRCL récents et extraire les IOC dans notre DB."""
     log("CIRCL community feeds import started...")
     try:
-        import requests, urllib3, time
+        import os, requests, urllib3, time
         urllib3.disable_warnings()
         from database import get_conn
+        from dotenv import load_dotenv
+        load_dotenv()
 
-        MISP_URL = "https://localhost"
-        MISP_KEY = "4CpRG1g4sQqecJy3l1f1tCHroczs7xj2pQFQCdrC"
+        MISP_URL = os.getenv("MISP_URL", "https://localhost")
+        MISP_KEY = os.getenv("MISP_KEY", "")
         headers  = {"Authorization": MISP_KEY, "Accept": "application/json", "Content-Type": "application/json"}
 
         # Télécharger manifest CIRCL

@@ -8,7 +8,7 @@ from ml_models import predict_severity, detect_anomaly
 
 load_dotenv()
 app    = FastAPI(title="CTI Webhook Listener")
-SECRET = os.getenv("GITHUB_WEBHOOK_SECRET", "test_secret_local")
+SECRET = os.getenv("GITHUB_WEBHOOK_SECRET", "")
 
 def verify_sig(payload: bytes, sig: str) -> bool:
     expected = "sha256=" + hmac.new(SECRET.encode(), payload, hashlib.sha256).hexdigest()
